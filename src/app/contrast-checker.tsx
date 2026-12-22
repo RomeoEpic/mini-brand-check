@@ -2,7 +2,12 @@
 
 import { useState } from "react";
 import type { BrandColor } from "@/brand/brand";
-import { checkContrast, WCAG_MINIMUM } from "@/brand/contrast";
+import {
+  checkContrast,
+  LARGE_TEXT_EXPLANATION,
+  WCAG_MINIMUM,
+  type ContrastResult,
+} from "@/brand/contrast";
 import styles from "./contrast-checker.module.css";
 
 export function ContrastChecker({ colors }: { colors: BrandColor[] }) {
@@ -37,12 +42,10 @@ export function ContrastChecker({ colors }: { colors: BrandColor[] }) {
 
       <div className={styles.result} aria-live="polite">
         <p className={styles.ratio}>{result.ratio.toLocaleString("nl-NL")}:1</p>
-        <Verdict label="Normale tekst" minimum={WCAG_MINIMUM.AA.normal} passes={result.AA.normal} />
-        <Verdict label="Grote tekst" minimum={WCAG_MINIMUM.AA.large} passes={result.AA.large} />
+        <Verdict label="Normale tekst" size="normal" result={result} />
+        <Verdict label="Grote tekst" size="large" result={result} />
       </div>
-      <p className={styles.note}>
-        Grote tekst is minstens 24 px, of minstens 18,66 px als de tekst vet is.
-      </p>
+      <p className={styles.note}>{LARGE_TEXT_EXPLANATION}</p>
     </div>
   );
 }
@@ -67,14 +70,25 @@ function ColorSelect(props: {
   );
 }
 
-function Verdict(props: { label: string; minimum: number; passes: boolean }) {
+function Verdict(props: { label: string; size: "normal" | "large"; result: ContrastResult }) {
   return (
-    <p>
-      <strong>
-        {props.label}: {props.passes ? "voldoet aan AA" : "voldoet niet aan AA"}
-      </strong>
-      <br />
-      Minimaal {props.minimum.toLocaleString("nl-NL")}:1 nodig
-    </p>
+    <div>
+      <h3>{props.label}</h3>
+      {(["AA", "AAA"] as const).map((level) => {
+        const passes = props.result[level][props.size];
+        const minimum = WCAG_MINIMUM[level][props.size].toLocaleString("nl-NL");
+
+        // Het teken en de tekst zeggen hetzelfde als de kleur, zodat je de
+        // uitslag ook begrijpt als je kleuren slecht kunt zien.
+        return (
+          <p key={level} className={styles.verdict}>
+            <strong className={passes ? styles.pass : styles.fail}>
+              <span aria-hidden="true">{passes ? "✓" : "✕"}</span> {level}
+            </strong>{" "}
+            {passes ? "Voldoet" : "Voldoet niet"} (minimaal {minimum}:1)
+          </p>
+        );
+      })}
+    </div>
   );
 }

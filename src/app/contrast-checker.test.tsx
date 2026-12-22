@@ -18,22 +18,31 @@ describe("ContrastChecker", () => {
     fireEvent.change(backgroundSelect(), { target: { value: resolveColor(background) } });
   }
 
+  // Leest de uitslag onder een kopje, bijvoorbeeld onder "Normale tekst".
+  const verdict = (label: string) =>
+    screen.getByRole("heading", { name: label }).parentElement?.textContent;
+
   it("laat je uit alle merkkleuren kiezen", () => {
     expect(textSelect().options).toHaveLength(brand.colors.length);
     expect(backgroundSelect().options).toHaveLength(brand.colors.length);
   });
 
-  it("keurt Salie op Wit goed voor alle tekst", () => {
+  it("laat zien dat Salie op Wit AA haalt, maar AAA alleen voor grote tekst", () => {
     choose("Salie", "Wit");
     expect(screen.getByText("5,22:1")).toBeDefined();
-    expect(screen.getByText("Normale tekst: voldoet aan AA")).toBeDefined();
-    expect(screen.getByText("Grote tekst: voldoet aan AA")).toBeDefined();
+    expect(verdict("Normale tekst")).toBe(
+      "Normale tekst✓ AA Voldoet (minimaal 4,5:1)✕ AAA Voldoet niet (minimaal 7:1)",
+    );
+    expect(verdict("Grote tekst")).toBe(
+      "Grote tekst✓ AA Voldoet (minimaal 3:1)✓ AAA Voldoet (minimaal 4,5:1)",
+    );
   });
 
   it("keurt Karamel op Wit alleen goed voor grote tekst", () => {
     choose("Karamel", "Wit");
-    expect(screen.getByText("Normale tekst: voldoet niet aan AA")).toBeDefined();
-    expect(screen.getByText("Grote tekst: voldoet aan AA")).toBeDefined();
+    expect(verdict("Normale tekst")).toContain("✕ AA Voldoet niet");
+    expect(verdict("Grote tekst")).toContain("✓ AA Voldoet");
+    expect(verdict("Grote tekst")).toContain("✕ AAA Voldoet niet");
   });
 
   it("wisselt de tekstkleur en de achtergrondkleur", () => {
