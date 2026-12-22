@@ -1,0 +1,15 @@
+{
+  "name": "Eerste Bak",
+  "colors": [
+    { "name": "Espresso", "hex": "#2B1A12", "role": "Tekst en koppen" },
+    { "name": "Gebrande Boon", "hex": "#6F4326", "role": "Hoofdkleur, voor knoppen en links" },
+    { "name": "Karamel", "hex": "#C47A2C", "role": "Accent, voor grote tekst en details" },
+    { "name": "Salie", "hex": "#5E7257", "role": "Tweede kleur, voor labels" },
+    { "name": "Melkschuim", "hex": "#FAF5EC", "role": "Achtergrond van de pagina" },
+    { "name": "Wit", "hex": "#FFFFFF", "role": "Achtergrond van kaarten" }
+  ],
+  "fonts": [
+    { "name": "Fraunces", "role": "Koppen", "sample": "De eerste bak is altijd de beste." },
+    { "name": "Inter", "role": "Gewone tekst", "sample": "Vers gebrand, rustig gezet en met aandacht geschonken." }
+  ]
+}
