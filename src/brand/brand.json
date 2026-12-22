@@ -11,5 +11,11 @@
   "fonts": [
     { "name": "Fraunces", "role": "Koppen", "sample": "De eerste bak is altijd de beste." },
     { "name": "Inter", "role": "Gewone tekst", "sample": "Vers gebrand, rustig gezet en met aandacht geschonken." }
+  ],
+  "bannedWords": [
+    { "word": "goedkoop", "alternative": "betaalbaar" },
+    { "word": "koffietje", "alternative": "koffie" },
+    { "word": "haastig", "alternative": "vlot" },
+    { "word": "to go", "alternative": "om mee te nemen" }
   ]
 }
