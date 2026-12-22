@@ -37,6 +37,11 @@ describe("checkContrast", () => {
     expect(checkContrast("#5A5A5A", "#FFFFFF").AAA.normal).toBe(false);
   });
 
+  it("legt de AAA-grens voor grote tekst tussen #767676 en #777777 op wit", () => {
+    expect(checkContrast("#767676", "#FFFFFF").AAA.large).toBe(true);
+    expect(checkContrast("#777777", "#FFFFFF").AAA.large).toBe(false);
+  });
+
   it("accepteert korte hexcodes en kleine letters", () => {
     expect(checkContrast("#000", "#fff").ratio).toBe(21);
   });
