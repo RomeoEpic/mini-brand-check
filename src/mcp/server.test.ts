@@ -59,6 +59,6 @@ describe("MCP-server", () => {
   it("geeft een fout als een kleur ontbreekt", async () => {
     const { isError, text } = await call("contrast_check", { foreground: "Wit" });
     expect(isError).toBe(true);
-    expect(text).toContain("background");
+    expect(text).toContain("Geef de naam van een merkkleur of een hexcode op. at background");
   });
 });

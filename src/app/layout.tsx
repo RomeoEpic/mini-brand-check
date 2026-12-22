@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 
 // "Gebrande Boon" wordt de CSS-variabele --gebrande-boon.
 // Zo haalt ook de vormgeving van de pagina haar kleuren uit brand.json.
+// Geef je een kleur een andere naam, pas dan ook de naam in de CSS-bestanden aan.
 const colorVariables = Object.fromEntries(
   brand.colors.map((color) => [
     `--${color.name.toLowerCase().replaceAll(" ", "-")}`,

@@ -2,9 +2,14 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { findBannedWords } from "../brand/banned-words";
 import { brand, resolveColor } from "../brand/brand";
-import { checkContrast } from "../brand/contrast";
+import { checkContrast, LARGE_TEXT_EXPLANATION } from "../brand/contrast";
 
-const color = z.string().trim().min(1, "Geef een kleur op.").max(50);
+const colorHelp = "Geef de naam van een merkkleur of een hexcode op.";
+const color = z.string({ error: colorHelp }).trim().min(1, colorHelp).max(50, colorHelp);
+
+// Het voorbeeld in de uitleg komt ook uit brand.json.
+const example = brand.colors[0];
+const colorExample = `de naam van een merkkleur, zoals "${example.name}", of een hexcode, zoals "${example.hex}".`;
 
 // Een AI leest tekst, dus we sturen het antwoord als JSON-tekst terug.
 function jsonResult(data: unknown) {
@@ -33,15 +38,11 @@ export function createBrandServer(): McpServer {
       description:
         "Berekent de WCAG-contrastratio tussen een tekstkleur en een achtergrondkleur. " +
         "Geeft terug of de combinatie AA en AAA haalt, voor normale tekst (normal) en grote tekst (large). " +
-        "Grote tekst is minstens 24 px, of minstens 18,66 px als de tekst vet is. " +
+        `${LARGE_TEXT_EXPLANATION} ` +
         "Controleer één combinatie per keer.",
       inputSchema: {
-        foreground: color.describe(
-          'De tekstkleur: de naam van een merkkleur, zoals "Espresso", of een hexcode, zoals "#2B1A12".',
-        ),
-        background: color.describe(
-          'De achtergrondkleur: de naam van een merkkleur, zoals "Wit", of een hexcode, zoals "#FFFFFF".',
-        ),
+        foreground: color.describe(`De tekstkleur: ${colorExample}`),
+        background: color.describe(`De achtergrondkleur: ${colorExample}`),
       },
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
@@ -63,7 +64,7 @@ export function createBrandServer(): McpServer {
         "Gebruik deze tool voordat je een tekst voor het merk oplevert.",
       inputSchema: {
         text: z
-          .string()
+          .string({ error: "Geef een tekst op." })
           .trim()
           .min(1, "Geef een tekst op.")
           .max(10_000, "De tekst mag maximaal 10.000 tekens lang zijn.")

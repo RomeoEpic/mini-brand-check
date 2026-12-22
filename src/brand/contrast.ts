@@ -4,6 +4,10 @@ export const WCAG_MINIMUM = {
   AAA: { normal: 7, large: 4.5 },
 } as const;
 
+// De pagina en de MCP-server gebruiken allebei deze uitleg.
+export const LARGE_TEXT_EXPLANATION =
+  "Grote tekst is minstens 24 px, of minstens 18,66 px als de tekst vet is.";
+
 export type ContrastResult = {
   ratio: number;
   AA: { normal: boolean; large: boolean };
