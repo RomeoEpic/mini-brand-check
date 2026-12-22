@@ -16,6 +16,10 @@ describe("findBannedWords", () => {
     expect(findBannedWords("Ook to  go.")).toMatchObject([{ word: "to go" }]);
   });
 
+  it("vindt ook de schrijfwijze met een streepje", () => {
+    expect(findBannedWords("Koffie to-go.")).toMatchObject([{ word: "to-go" }]);
+  });
+
   it("zoekt alleen hele woorden", () => {
     expect(findBannedWords("De goedkoopste koffie, photo gogo.")).toEqual([]);
   });

@@ -16,6 +16,7 @@
     { "word": "goedkoop", "alternative": "betaalbaar" },
     { "word": "koffietje", "alternative": "koffie" },
     { "word": "haastig", "alternative": "vlot" },
-    { "word": "to go", "alternative": "om mee te nemen" }
+    { "word": "to go", "alternative": "om mee te nemen" },
+    { "word": "to-go", "alternative": "om mee te nemen" }
   ]
 }
