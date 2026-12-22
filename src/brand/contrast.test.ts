@@ -27,6 +27,16 @@ describe("checkContrast", () => {
     expect(checkContrast("#777777", "#FFFFFF").AA.normal).toBe(false);
   });
 
+  it("legt de grens voor grote tekst tussen #949494 en #959595 op wit", () => {
+    expect(checkContrast("#949494", "#FFFFFF").AA.large).toBe(true);
+    expect(checkContrast("#959595", "#FFFFFF").AA.large).toBe(false);
+  });
+
+  it("legt de AAA-grens tussen #595959 en #5A5A5A op wit", () => {
+    expect(checkContrast("#595959", "#FFFFFF").AAA.normal).toBe(true);
+    expect(checkContrast("#5A5A5A", "#FFFFFF").AAA.normal).toBe(false);
+  });
+
   it("accepteert korte hexcodes en kleine letters", () => {
     expect(checkContrast("#000", "#fff").ratio).toBe(21);
   });
