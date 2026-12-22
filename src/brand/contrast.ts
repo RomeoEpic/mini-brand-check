@@ -10,9 +10,15 @@ export type ContrastResult = {
   AAA: { normal: boolean; large: boolean };
 };
 
+const HEX_COLOR = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i;
+
+export function isHexColor(value: string): boolean {
+  return HEX_COLOR.test(value.trim());
+}
+
 // "#2B1A12" wordt [43, 26, 18]. De korte vorm "#FFF" mag ook.
 function hexToRgb(hex: string): number[] {
-  const match = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex.trim());
+  const match = HEX_COLOR.exec(hex.trim());
   if (!match) {
     throw new Error(`"${hex}" is geen geldige hexkleur. Gebruik bijvoorbeeld #2B1A12.`);
   }
