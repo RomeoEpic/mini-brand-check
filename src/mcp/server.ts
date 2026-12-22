@@ -1,5 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
+import { findBannedWords } from "../brand/banned-words";
 import { brand, resolveColor } from "../brand/brand";
 import { checkContrast } from "../brand/contrast";
 
@@ -18,7 +19,7 @@ export function createBrandServer(): McpServer {
     {
       title: "Merk ophalen",
       description:
-        `Geeft het merk ${brand.name} terug: de naam, alle merkkleuren (naam, hex en rol) en de lettertypes. ` +
+        `Geeft het merk ${brand.name} terug: de naam, alle merkkleuren (naam, hex en rol), de lettertypes en de verboden woorden. ` +
         "Gebruik deze tool eerst als je wilt weten welke kleuren of lettertypes bij het merk horen.",
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
@@ -49,6 +50,30 @@ export function createBrandServer(): McpServer {
       const foreground = resolveColor(input.foreground);
       const background = resolveColor(input.background);
       return jsonResult({ foreground, background, ...checkContrast(foreground, background) });
+    },
+  );
+
+  server.registerTool(
+    "brand_check_text",
+    {
+      title: "Tekst controleren",
+      description:
+        `Zoekt in een tekst naar woorden die ${brand.name} niet wil gebruiken. ` +
+        "Geeft per gevonden woord terug hoe vaak het voorkomt en welk woord beter past. " +
+        "Gebruik deze tool voordat je een tekst voor het merk oplevert.",
+      inputSchema: {
+        text: z
+          .string()
+          .trim()
+          .min(1, "Geef een tekst op.")
+          .max(10_000, "De tekst mag maximaal 10.000 tekens lang zijn.")
+          .describe("De tekst die je wilt controleren, maximaal 10.000 tekens."),
+      },
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    ({ text }) => {
+      const found = findBannedWords(text);
+      return jsonResult({ approved: found.length === 0, found });
     },
   );
 

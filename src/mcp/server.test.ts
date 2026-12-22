@@ -48,6 +48,14 @@ describe("MCP-server", () => {
     expect(text).toContain("Kies uit: Espresso");
   });
 
+  it("vindt verboden woorden in een tekst", async () => {
+    const { text } = await call("brand_check_text", { text: "Een goedkoop bakkie." });
+    expect(JSON.parse(text)).toEqual({
+      approved: false,
+      found: [{ word: "goedkoop", alternative: "betaalbaar", count: 1 }],
+    });
+  });
+
   it("geeft een fout als een kleur ontbreekt", async () => {
     const { isError, text } = await call("contrast_check", { foreground: "Wit" });
     expect(isError).toBe(true);
