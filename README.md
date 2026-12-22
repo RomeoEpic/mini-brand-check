@@ -88,7 +88,7 @@ Er zijn een aantal onderdelen:
 
 4. **/api/mcp**
 
-   Dit is de opening voor AI. MCP is een afspraak over hoe de AI en de server met elkaar kan praten. De AI kan gebruik maken van 3 tools. Die hierboven werden laten zien.
+   Dit is de opening voor AI. MCP is een afspraak over hoe de AI en de server met elkaar kunnen praten. De AI kan gebruikmaken van 3 tools. Die staan hierboven in de tabel.
 
    Voor MCP gebruik ik een bibliotheek, de officiële MCP-SDK. SDK staat voor Software Development Kit, een soort gereedschapskist voor programmeurs. Dat is code die al gemaakt is door de makers van MCP. De SDK regelt het praten met de AI, ik hoef alleen te zeggen welke tools er zijn en wat ze doen. Dat gaat zo:
 
